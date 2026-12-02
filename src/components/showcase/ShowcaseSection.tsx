@@ -328,17 +328,36 @@ export function ShowcaseSection<T>({
           filas se dimensionan por contenido y se desbordan) y cada celda es
           `min-h-0` para que el medio pueda encogerse dentro. Así la sección cabe
           sin scroll en cualquier viewport; lo que cede es la proporción de la
-          foto, que el `object-cover` recorta. */}
+          foto, que el `object-cover` recorta.
+
+          En `lg+` va UNA fila con tantas columnas como items (`--grid-cols`),
+          no un número fijo: con `grid-cols-4` cableado, sumar una quinta
+          persona la mandaba sola a una segunda fila y rompía el 100svh.
+          Debajo, 2 columnas; si el total es impar, el último se centra solo
+          en su fila con el MISMO ancho que los demás (medio ancho menos medio
+          gap). Estirado a las dos columnas, su foto salía al doble y se leía
+          como más importante que el resto. */}
       {!isIntro && isGrid && (
         <div
           data-items
-          className="flex-1 lg:min-h-0 w-full max-w-[1600px] mx-auto grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-1 gap-x-5 gap-y-6 md:gap-x-8"
+          style={{ ["--grid-cols" as string]: items.length }}
+          className="flex-1 lg:min-h-0 w-full max-w-[1600px] mx-auto grid grid-cols-2 lg:[grid-template-columns:repeat(var(--grid-cols),minmax(0,1fr))] lg:grid-rows-1 gap-x-5 gap-y-6 md:gap-x-8"
         >
-          {items.map((item, index) => (
-            <div key={itemKey(item, index)} className="group min-h-0 flex flex-col">
-              {renderCard(item, index)}
-            </div>
-          ))}
+          {items.map((item, index) => {
+            const isOddLast = items.length % 2 !== 0 && index === items.length - 1;
+            return (
+              <div
+                key={itemKey(item, index)}
+                className={`group min-h-0 flex flex-col ${
+                  isOddLast
+                    ? "col-span-2 justify-self-center w-[calc(50%-0.625rem)] md:w-[calc(50%-1rem)] lg:col-span-1 lg:w-auto lg:justify-self-stretch"
+                    : ""
+                }`}
+              >
+                {renderCard(item, index)}
+              </div>
+            );
+          })}
         </div>
       )}
 

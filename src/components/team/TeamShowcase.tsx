@@ -12,8 +12,8 @@ export function TeamShowcase() {
       subtitle="Nacimos en Antofagasta con una visión implacable: llevar el diseño web de alta gama a marcas que no se conforman con lo ordinario. Combinamos estética de alta costura con ingeniería de software."
       items={TEAM_MEMBERS}
       itemKey={(member) => member.name}
-      // Los 4 se ven de una, sin desplazamiento: son pocos y son el equipo
-      // entero, así que esconder a la mitad tras una flecha no aporta nada.
+      // Todos se ven de una, sin desplazamiento: son pocos y son el equipo
+      // entero, así que esconder a una parte tras una flecha no aporta nada.
       layout="grid"
       itemNoun="integrante"
       renderCard={(member, index) => (
@@ -21,7 +21,11 @@ export function TeamShowcase() {
         // biografías. Por eso NO es un botón y el nombre se lee siempre — si se
         // ocultara tras el hover, quien navega con teclado no podría revelarlo
         // porque no habría nada que enfocar.
-        <article className="h-full w-full max-w-[380px] mx-auto flex flex-col">
+        // `lg:justify-center`: con 5 columnas la foto la limita el ANCHO, no el
+        // alto, y el bloque quedaba pegado arriba con ~250px vacíos debajo en
+        // 1440x900. Centrado, el sobrante se reparte arriba y abajo. Cuando
+        // falta alto no cambia nada: la foto se comprime igual que antes.
+        <article className="h-full w-full max-w-[380px] mx-auto flex flex-col lg:justify-center">
           {/* 3:4 mientras haya alto para ello, y ENCOGIBLE cuando no lo hay: el
               `min-h-0` deja que flex lo comprima y el `object-cover` recorta por
               arriba y abajo. Sin el aspect, la foto se comía todo el alto
