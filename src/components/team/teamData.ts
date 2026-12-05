@@ -36,7 +36,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: "/images/team/Fena.webp",
   },
   {
-    name: "Johann Lizana", 
+    name: "Johann Lizana",
     role: "Consultor Asociado",
     image: "/images/team/Joann.webp",
   },
